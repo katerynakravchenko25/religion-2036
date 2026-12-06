@@ -31,6 +31,7 @@ I used AI heavily, and this log records all of it.
 - chose the plan tier for the log
 - asked for a full re-check
 - reviewed the final version
+- wrote my own reflection (§8)
 - approve the email before it is sent
 
 **MY_FORECAST.md was written after the planning chat but before I saw any data or results.** In the planning chat I had seen Claude's plan and its first draft of the R code, but no data. The timeline below shows this from the commit history.
@@ -147,6 +148,7 @@ MY_FORECAST.md was never changed after commit `3ec8e8e` (`git log -- MY_FORECAST
 11. > Яке там повинно бути оформлення дз? *(17:26)*
 12. > ти виконав все на найвищому рівні і і перепровірь усі дані *(17:33)*
 13. > do your best and provide me with reliable log *(17:36)*
+14. *(17:41)* My own reflection. The full text is in §8, verbatim.
 
 The final "yes" approving the email to Dr Brik comes after this log was committed. It will be the only remaining prompt of chat 2.
 
@@ -200,3 +202,19 @@ The final "yes" approving the email to Dr Brik comes after this log was committe
   - the 2036 point forecasts (A: 36.0 / 29.3 / 12.3%; B: 30.4 / 27.1 / 9.6%)
   - the 2017 back-cast (52.2 / 41.2 / 19.7%)
 - It also confirmed the sample size (N = 7,173) and that MY_FORECAST.md on GitHub is identical to my original text.
+
+## 8. My own reflection (written by me after seeing the results, 6 December 2026, unedited)
+
+Personally, I have noticed that people can have different attitudes towards religion, even when they come from similar backgrounds. For example, some people may celebrate Christmas and Easter, but they do not attend church regularly or consider themselves very religious. This made me think that religious traditions can remain an important part of people's lives even when their personal faith becomes weaker or more private. I believe this trend may become even more common by 2036.
+
+I can also understand why younger people may prefer to develop their own understanding of religion. For example, a young person might grow up in a religious family but later start asking questions about certain beliefs or traditions. They may still respect their family's religion but decide to follow only the practices that feel meaningful to them. In my opinion, this does not necessarily mean that they reject their family or their culture. It may simply mean that they want to make their own decisions about their beliefs.
+
+Another example that I find interesting is the way people celebrate religious holidays. Some people may not attend church every Sunday, but they still celebrate Christmas with their families, prepare traditional food, or visit relatives. I think this shows that religion is not only about belief or church attendance. It can also be connected to family memories, cultural traditions, and a feeling of belonging. By 2036, these cultural aspects of religion may remain strong even if regular religious practice becomes less common.
+
+I have also thought about how people turn to faith during difficult moments. For example, when someone is worried about their future, experiences a personal loss, or faces a stressful situation, they may start praying or thinking more deeply about spiritual questions. This makes me believe that religion can become especially important during periods of uncertainty. Even people who do not usually practise religion may find comfort in faith when they need emotional support.
+
+In my opinion, technology will also change the way people practise religion. For example, someone who cannot attend church because they live far away or have a busy schedule may watch a religious service online. They might listen to a sermon on YouTube or follow a religious community on social media. I think this is a good example of how religious practice can adapt to modern life. However, I personally believe that meeting people face to face is still important because it creates a stronger sense of community.
+
+I also think that people today have more opportunities to learn about different religions than previous generations did. For example, through the internet, students can read about Christianity, Islam, Buddhism, or other religious traditions without leaving their homes. This can make them more curious and open-minded. Personally, I believe that understanding different religions can help people become more tolerant and respectful, even if they do not share the same beliefs.
+
+These examples make me think that religion in 2036 will not simply disappear. Instead, people may express their faith in more individual ways. Some will continue attending church regularly, while others will practise religion privately or mainly through cultural traditions. I think the most important change will be that people will have more freedom to decide what religion means to them personally.
