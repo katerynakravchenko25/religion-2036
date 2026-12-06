@@ -150,8 +150,18 @@ MY_FORECAST.md was never changed after commit `3ec8e8e` (`git log -- MY_FORECAST
 13. > do your best and provide me with reliable log *(17:36)*
 14. *(17:41)* My own reflection. The full text is in §8, verbatim.
 15. *(17:45)* My second reflection, sent as an attached text file. The full text is in §9, verbatim.
+16. *(17:48)*
+   > SHOW ME DRAFT AND DOUBLE CHECK DATA
+   >
+   > After looking at the results of my research, I realized that my original reflection was quite optimistic about the future of faith. I expected religion to become more personal and individual, but the data show that traditional religious belief and practice may decline considerably in the Netherlands by 2036. In my two scenarios, the forecast for belief in God is between 30.4% and 36.0%. Religious belonging is predicted to be between 27.1% and 29.3%, while monthly attendance at religious services may fall to between 9.6% and 12.3%.
+   > These results made me reconsider what I meant when I wrote that faith would remain important during difficult times. I still think that religion can provide comfort and hope, but I now understand that this does not mean that most people will necessarily continue to believe in God or participate in religious institutions. People may look for emotional support in different ways, including through family, friends, personal values, or other forms of spirituality. However, my survey does not directly measure these alternatives, so I cannot conclude from the data that they will replace traditional religion.
+   > I also learned that it is important to distinguish between what I personally believe and what the statistical model predicts. My personal opinion is that people will continue to search for meaning and belonging, especially during uncertain periods. The data, however, suggest that fewer people may express this through belief in God, religious membership, or regular church attendance. I think both perspectives can be true at the same time, because the survey measures specific religious indicators rather than every possible way people experience spirituality.
+   > This was an important lesson for me because it showed that my initial prediction was not completely wrong, but it was too general. The data helped me make my reflection more precise and understand that religion may remain meaningful for some people while becoming less common across society as a whole.
 
-The final "yes" approving the email to Dr Brik comes after this log was committed. It will be the only remaining prompt of chat 2.
+   *(Claude checked the numbers in this text against `results/forecast_2036.csv`. All six are correct; they are the central estimates of scenarios B and A. With uncertainty, the full ranges are wider: 28–39%, 24–32% and 8–14%.)*
+17. > yes *(17:50, approving the email to Dr Brik)*
+
+The email to Dr Brik was sent from my KSE Gmail right after this version of the log was committed.
 
 ## 5. What the AI produced in chat 2, and what was done with it
 
