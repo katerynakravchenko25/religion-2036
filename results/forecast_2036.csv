@@ -1,0 +1,7 @@
+"dimension","scenario","year","estimate","lo","hi","observed_last"
+"believing","A: cohort replacement only",2036,36,33.8,38.5,43.7
+"believing","B: trend continues",2036,30.4,27.6,33.5,43.7
+"belonging","A: cohort replacement only",2036,29.3,27.2,31.6,38
+"belonging","B: trend continues",2036,27.1,24.4,29.9,38
+"practice","A: cohort replacement only",2036,12.3,10.9,13.7,16.4
+"practice","B: trend continues",2036,9.6,8.1,11.1,16.4

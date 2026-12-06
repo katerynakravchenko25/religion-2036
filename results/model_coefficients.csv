@@ -1,0 +1,10 @@
+"dimension","term","estimate_logit","se","odds_ratio"
+"believing","intercept",0.466,0.028,1.593
+"believing","birth year (per 10 years)",-0.225,0.015,0.798
+"believing","survey year (per 10 years)",-0.137,0.023,0.872
+"belonging","intercept",0.041,0.026,1.042
+"belonging","birth year (per 10 years)",-0.231,0.014,0.794
+"belonging","survey year (per 10 years)",-0.061,0.021,0.941
+"practice","intercept",-1.003,0.028,0.367
+"practice","birth year (per 10 years)",-0.205,0.016,0.815
+"practice","survey year (per 10 years)",-0.149,0.024,0.862
