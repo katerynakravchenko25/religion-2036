@@ -1,26 +1,57 @@
 # AI-use log
 
-## Tool, tier, dates
+## 1. Tool, tier, dates
 
 | | |
 |---|---|
-| Tool | Claude (Anthropic), model **Claude Opus 5.5**, in the Claude app, with the Claude in Chrome extension (it acted in my browser, where I was logged in to GitHub and KSE Gmail) |
-| Tier | Claude **Pro** (paid individual plan) |
-| Dates | **6 December 2026**: chat 1 (planning) and chat 2 (doing the homework) |
+| Tool | **Claude** by Anthropic, used in the Claude app. In chat 2 Claude also used the **Claude in Chrome** extension: it acted in my own Chrome, where I was logged in to GitHub and my KSE Gmail. It also used a cloud workspace to run R and Python. |
+| Model | Chat 2: **Claude Opus 5.5**. Chat 1: the model selected in the app at that time. I did not record it separately. |
+| Tier | **Claude Pro** (paid individual plan) |
+| Dates | **6 December 2026**: chat 1 (planning) ended about 16:39 Kyiv time; chat 2 (doing the homework) ran from 16:40 Kyiv time |
 
-**How I used AI, in short.** I used Claude heavily, and I record it all here. In chat 1 Claude planned the homework, wrote a first R script and wrote a prompt for chat 2. Claude **refused to write MY_FORECAST.md for me** (see chat 1, answer to prompt 6), so I wrote it myself in my own words. **MY_FORECAST was written after this planning (I had seen the plan and the first draft of the code) but before I saw any data or results.** In chat 2 I asked Claude to do the homework from start to finish, and it did these things:
-- created the GitHub repo and made MY_FORECAST.md the first commit, with my text unchanged
-- got the data from GESIS (I registered, and I approved the terms of use)
-- wrote and ran the R code
+## 2. Summary: who did what
+
+I used AI heavily, and this log records all of it.
+
+**Claude did:**
+- planned the homework (chat 1)
+- created the GitHub repo and made all the commits from my account through my browser
+- found and downloaded the right data file
+- wrote and ran all the R code
 - checked the codebook
-- drafted SCENARIO.md, README.md and this log
+- drafted SCENARIO.md, README.md (including the comparison with my forecast) and this log
+- independently re-checked every number
 - drafted the email to Dr Brik
 
-I logged in where needed and approved the terms of use and the final email.
+**I did:**
+- wrote MY_FORECAST.md myself (Claude refused to write it, see §3)
+- set the design in my instructions (definitions, model, scenarios A/B, bootstrap, back-cast)
+- registered at GESIS and confirmed my email
+- approved the GESIS Terms of Use
+- chose the plan tier for the log
+- asked for a full re-check
+- reviewed the final version
+- approve the email before it is sent
+
+**MY_FORECAST.md was written after the planning chat but before I saw any data or results.** In the planning chat I had seen Claude's plan and its first draft of the R code, but no data. The timeline below shows this from the commit history.
+
+## Timeline (Kyiv time, 6 December 2026; commit hashes can be checked in this repository)
+
+| Time | Event |
+|---|---|
+| ≈16:39 | Planning chat (chat 1) ends. My forecast text was written there (chat 1, prompt 7). |
+| 16:40 | Chat 2 starts with my prompt (chat 2, prompt 1) |
+| **16:42** | **Commit `3ec8e8e`: MY_FORECAST.md, the first commit. No data had been downloaded yet.** |
+| 16:46–16:50 | I register at GESIS. Claude confirms my email in Gmail, I approve the Terms of Use. |
+| 16:58 | The data file (ZA7503) reaches Claude; the analysis starts |
+| 17:12–17:13 | Commits `cc649c9` (.gitignore), `9588dec` (R code), `635aa75` (results), `26d8a66` (README, SCENARIO, AI log) |
+| 17:33–17:36 | I ask for a full re-check and a reliable log; one wording error is corrected, and this log is rewritten |
+
+MY_FORECAST.md was never changed after commit `3ec8e8e` (`git log -- MY_FORECAST.md` shows only that commit).
 
 ---
 
-## Chat 1: planning (6 December 2026), my prompts verbatim
+## 3. Chat 1: planning (6 December 2026), my prompts verbatim
 
 1. > зайди нра мудл и посмотри какие мне нужно сделать дедлайны и когда их презентация
    >
@@ -32,7 +63,7 @@ I logged in where needed and approved the terms of use and the final email.
    >
    > п курсовой посмотри когда там следуйщиц дедлайн кажеться 10 декабря и напиши мне сбда в чат драфт текста пдф с описанием дизайна моего исследнования и что мне нуджно накписать с влак солонсокму андрею
 
-   *(Most of this prompt is about other courses. The religion homework is "проверь все сообщения от брика … сделай пример по домашке по религии".)*
+   *(Most of this prompt is about other courses. The religion homework is the part "зайди на почту и проверь все сообщения от брика и что нудно сделать и сдаелай пример по домашке по религии".)*
 2. > Create a Claude Doc from your last answer.
 3. > https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox
 4. > приритезийруй
@@ -52,16 +83,21 @@ I logged in where needed and approved the terms of use and the final email.
 11. > на англ и пока рничег не прикррепляй я только выпишу свои мысли потомуч то это будет новый чат и как будто с тооой иуи не общались и сделай все что ты модешь сам или там где я просто даю апрув или жделаю лог ин САМ
 12. > ЧВСТАВЬ ВМЕСТО ПЕЙСТ МОЙ ТЕКСТ By 2036, faith will likely become more personal and individual rather than strictly connected to traditional religious institutions. *(followed by the same six sentences as in prompt 7)*
 
-**What the AI produced in chat 1 and what happened to it:**
-- **A plan and an R script (`religion_2036.R`), tested on synthetic data.** It defined believing = F050, belonging = F024, practice = F028 codes 1–3, and used the cohort + period logistic model with scenarios A and B. *Used as the design.* The final code in chat 2 was rewritten from scratch with the same design. The rewrite added cohort-level tables, bootstrap resampling within waves, a second back-cast and charts.
-- **No MY_FORECAST.** To prompt 6 Claude answered that the forecast must be mine and written before AI and data, so it would not write it. *I then wrote my thoughts myself (prompt 7).* That text became MY_FORECAST.md unchanged.
-- **The prompt for chat 2.** Claude wrote it in English from my instructions, and I added my forecast text (prompt 12). I sent it as the first message of chat 2 (below).
+**What the AI produced in chat 1, and what was done with it:**
+
+| AI output | What was done with it, and why |
+|---|---|
+| A plan and an R script (`religion_2036.R`), tested only on synthetic data. It defined believing = F050, belonging = F024, practice = F028 codes 1–3, and used a cohort + period logistic model with scenarios A and B. | **Used as the design, not as the final code.** In chat 2 the code was rewritten from scratch with the same design, because the final version needed per-wave bootstrap resampling, cohort tables, a second back-cast and charts. The chat-1 script is not in this repository. |
+| **Refused to write MY_FORECAST.md.** To prompt 6 ("селай дз за меня и выпиши сначала мои мысли…") Claude answered that the forecast must be mine and written before AI and data. | **I wrote my forecast myself** (prompt 7). That text is MY_FORECAST.md, unchanged. |
+| A template AI log and README, and a list of steps for me. In it Claude suggested that I write SCENARIO.md myself. | Superseded. In chat 2 I asked Claude to do the whole homework, including SCENARIO.md (see §5). |
+| The English prompt for chat 2, written from my instructions (prompt 11). At my request (prompt 12) it contained my forecast text unchanged. | Used as the first message of chat 2. |
 
 ---
 
-## Chat 2: doing the homework (6 December 2026), my prompts verbatim
+## 4. Chat 2: doing the homework (6 December 2026), my prompts verbatim
 
-1. > Hi! I need you to complete my sociology homework at KSE (lecturer: Tymofii Brik, tbrik@kse.org.ua) from start to finish. Do everything you can yourself. I'll only log in where a password is needed and approve the final email. Use my Chrome browser, where I'm logged in to GitHub and my KSE Gmail.
+1. *(16:40)*
+   > Hi! I need you to complete my sociology homework at KSE (lecturer: Tymofii Brik, tbrik@kse.org.ua) from start to finish. Do everything you can yourself. I'll only log in where a password is needed and approve the final email. Use my Chrome browser, where I'm logged in to GitHub and my KSE Gmail.
    >
    > DEADLINE: Sunday 13 December 2026, 23:59 Kyiv time (late submission, 50% penalty).
    >
@@ -99,34 +135,44 @@ I logged in where needed and approved the terms of use and the final email.
    > 10. Draft the email to Brik and show it to me. Send it only after I say "yes".
    >
    > Start now and ask me only when you need a login or my approval.
-2. > where is the zip
-3. > readt *(after I registered at GESIS)*
-4. > yes *(approving the GESIS Terms of Use)*
-5. > can t find it
-6. > thre is no such file
-7. > no file at all
-8. *(a message with no text, only the attached data file ZA7503_v3-0-0_dta.zip)*
+2. > where is the zip *(16:43)*
+3. > readt *(16:46, after I had registered at GESIS)*
+4. > yes *(16:49, approving the GESIS Terms of Use)*
+5. > can t find it *(16:50)*
+6. > thre is no such file *(16:51)*
+7. > no file at all *(16:54)*
+8. *(16:58: a message with no text, only the attached data file ZA7503_v3-0-0_dta.zip)*
+9. *(answer to Claude's question "Which Claude plan are you on?")* Pro
+10. > Не присилай поки нічого,тільки дай мені подивитись фінальну версію *(17:24)*
+11. > Яке там повинно бути оформлення дз? *(17:26)*
+12. > ти виконав все на найвищому рівні і і перепровірь усі дані *(17:33)*
+13. > do your best and provide me with reliable log *(17:36)*
 
-The final "yes" approving the email to Dr Brik came after this log was committed.
+The final "yes" approving the email to Dr Brik comes after this log was committed. It will be the only remaining prompt of chat 2.
 
-**What the AI did in chat 2 and what happened to it:**
+## 5. What the AI produced in chat 2, and what was done with it
 
 | AI output | What was done with it, and why |
 |---|---|
-| Created the public repo; first commit = MY_FORECAST.md only, text checked letter by letter | Kept. The assignment requires MY_FORECAST as the untouched first commit. |
-| Found that the "joint EVS/WVS" file covers only 2017–2022 (one wave per country), so it used the EVS Trend File (ZA7503) | Kept, because a forecast needs several waves. The Netherlands has 5 EVS waves and Czechia has 4. WVS waves were not added; see README, Data. |
-| Downloaded the data after I registered and approved the GESIS Terms of Use. The download failed at first because a hidden "purpose of use" field was unset; it was set to "in the course of my studies" | Kept. The data stays outside the repo (`.gitignore`) because of the GESIS terms. |
-| Wrote and ran `R/functions.R` and `R/analysis.R` | Kept as the "system". I asked for exactly this design: cohort + period logit, scenarios A/B, bootstrap, back-cast. |
-| Added a second back-cast (predict 2008) and a mode check for 2017 (web vs face-to-face) | Kept. The 2017 back-cast missed belief by about 8 points. The second back-cast and the mode check show whether that is a model problem or a data problem: real uncertainty is wider than the bootstrap range, and mode does not explain the drop. |
-| Drafted SCENARIO.md, README.md (including the comparison with my forecast) and this log | Kept, after Claude explained the results to me in simple words. |
-| Drafted the email to Dr Brik | Sent only after my explicit "yes". |
+| Created the public repo `religion-2036`. The first commit is MY_FORECAST.md only, checked letter by letter against my text. | Kept. The assignment requires MY_FORECAST as the untouched first commit. |
+| Found that the "Joint EVS/WVS" dataset covers only 2017–2022 (one wave per country). It used the **EVS Trend File 1981–2017 (ZA7503)** instead, which is the EVS half of the Integrated Values Surveys. | Kept, because a forecast needs several waves. The Netherlands has 5 EVS waves and Czechia has 4, so the Netherlands was chosen, as my instructions said. WVS waves were not added; this is a stated limitation in README. |
+| Downloaded the data after I registered and approved the Terms of Use. | Kept. The data stays outside the repository (`.gitignore`), as the GESIS terms require. |
+| Wrote and ran `R/functions.R` and `R/analysis.R`: weighted shares by 10-year cohort × wave, the logit `outcome ~ birth year + survey year`, the 2036 forecast under A and B with 1,000 bootstrap resamples, back-casts, charts. | Kept as the "system". It follows the design in my instructions. |
+| Added things I had not asked for: a second back-cast (predict 2008 from 1981–1999) and a check of interview mode in 2017 (web vs face-to-face). | Kept. The 2017 back-cast missed belief by about 8 points. These two checks show whether that is the model or the data: real uncertainty is wider than the bootstrap ranges, and the 2017 drop is not explained by the new web mode. |
+| Drafted SCENARIO.md, README.md (including the comparison of my forecast with the data) and this log. Explained the results to me in simple words. | Kept after I reviewed the final version. |
+| On my request, independently re-checked all numbers (see §7). | One wording error was corrected (see §6). |
+| Drafted the email to Dr Brik. | To be sent only after my explicit "yes". |
 
----
+## 6. Errors and problems with the AI, and how they were caught
 
-## Claims checked against a named source
+- **Download failure.** Claude's first download clicks on GESIS did nothing. It had missed a hidden "purpose of use" field. It found the field after I reported that no file had arrived, and set it to "in the course of my studies".
+- **Wrong sentence in the first SCENARIO.md.** It said church-going "followed the generational pattern more closely". The model shows practice also falling within generations (period odds ratio 0.86 per decade, almost the same as belief, 0.87). This was caught in the re-check and corrected.
+- **Wrong claim in my own assignment prompt.** My prompt said the "joint EVS/WVS integrated file" has the needed waves. Claude checked the source and corrected this (§7, check 2).
+- **Limitations Claude stated openly, not hidden.** WVS waves are not used. People born after 1999 are extrapolated. The 2036 age structure copies 2017. The bootstrap ranges show sampling error only (see README, Limitations).
 
-**Check 1: variable codes.** The AI claimed these codes in chat 1. I checked them against the official codebook.
+## 7. Claims checked against named sources
 
+**Check 1: variable codes (required check).**
 - **AI claim (chat 1 script):** belief in God = F050, belonging = F024, attendance = F028 with "at least monthly" = codes 1–3, year of birth = X002, survey year = S020, country = S003 (Netherlands 528, Czechia 203), weight = S017.
 - **Source:** GESIS, *EVS Trend File 1981–2017, ZA7503 v3.0.0, Variable Report* (`ZA7503_cdb.pdf`), https://access.gesis.org/dbk/71022, read on 6 December 2026.
 - **Result: confirmed.**
@@ -134,11 +180,23 @@ The final "yes" approving the email to Dr Brik came after this log was committed
   - F024 "Do you belong to a religious denomination?", 0 = no, 1 = yes.
   - F028 "Apart from weddings, funerals and christenings, about how often do you attend religious services these days?": 1 = more than once a week, 2 = once a week, 3 = once a month, 4–8 = less often or never. So "at least monthly" = 1–3 is correct.
   - S003: Netherlands 528, Czechia 203.
-  - Negative codes −1…−5 are don't know, no answer or not asked, and are treated as missing.
-  - The codebook adds two things the AI had not said. In 2017, X002 is bottom-coded at "1937 and before", which only affects people aged 80+ in the 1930s cohort. The wave list confirms the Netherlands has 1981, 1990, 1999, 2008 and 2017, and Czechia has 1991, 1999, 2008 and 2017.
+  - Negative codes −1…−5 (don't know, no answer, not asked) are treated as missing.
+  - The codebook also showed two things the AI had not said. In 2017, X002 is bottom-coded at "1937 and before". The wave list confirms the Netherlands has 1981, 1990, 1999, 2008 and 2017, and Czechia has 1991, 1999, 2008 and 2017.
   - The raw Dutch data match these codes. F028 code 5 is not used in 2008 and 2017, which does not affect the 1–3 cut.
 
 **Check 2: which file has several waves.**
-- **Claim (in my own assignment text):** "the joint EVS/WVS integrated file" has the waves needed.
-- **Source:** GESIS, *Integrated Values Surveys 1981–2022*, https://www.gesis.org/en/european-values-study/data-and-documentation/integrated-values-surveys-ivs-1981-2022, and the GESIS data record for ZA7505 (Joint EVS/WVS 2017–2022).
-- **Result: corrected.** The *Joint* EVS/WVS dataset covers only 2017–2022, so it has one wave per country. The multi-wave *Integrated Values Surveys* file is built by merging the EVS Trend File (ZA7503, at GESIS) with the WVS Trend File (at WVSA). This project uses the EVS Trend File.
+- **Claim (my own assignment prompt):** "the joint EVS/WVS integrated file" has the waves needed.
+- **Source:** GESIS, *Integrated Values Surveys 1981–2022*, https://www.gesis.org/en/european-values-study/data-and-documentation/integrated-values-surveys-ivs-1981-2022, and the GESIS record for ZA7505 (Joint EVS/WVS 2017–2022).
+- **Result: corrected.** The *Joint* EVS/WVS dataset covers only 2017–2022. The multi-wave *Integrated Values Surveys* file is built by merging the EVS Trend File (ZA7503, GESIS) with the WVS Trend File (WVSA). This project uses the EVS Trend File.
+
+**Check 3: the numbers themselves (independent re-computation).**
+- **Claim:** all figures in README.md and SCENARIO.md.
+- **Source:** the raw data file ZA7503_v3-0-0.dta, recomputed in a separate Python script written independently of the R code.
+- **Result: confirmed to 0.1 percentage points.** This covers:
+  - the shares by wave: believing 72.1 / 64.5 / 59.5 / 57.6 / 43.7%
+  - the 1990s cohort (31 / 27 / 16%)
+  - the 2017 mode check
+  - the model odds ratios (0.798 / 0.794 / 0.815 per decade of birth; 0.872 / 0.941 / 0.862 per decade of survey year)
+  - the 2036 point forecasts (A: 36.0 / 29.3 / 12.3%; B: 30.4 / 27.1 / 9.6%)
+  - the 2017 back-cast (52.2 / 41.2 / 19.7%)
+- It also confirmed the sample size (N = 7,173) and that MY_FORECAST.md on GitHub is identical to my original text.

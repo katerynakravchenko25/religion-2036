@@ -12,7 +12,7 @@
 
 **Why? Mostly because generations replace each other.** Each new generation of Dutch people has grown up less religious than the one before. People born in the 1930s still mostly believe and belong. People born in the 1990s mostly do not: about 31% believe in God, 27% belong to a religious community and 16% attend services monthly. Most adults change little after their early twenties. So the country changes as older, more religious generations die and younger, more secular ones take their place. This alone pulls all three numbers down every year. It is also very predictable: the people who will be adults in 2036 are already born.
 
-**Belief is now also fading within generations.** Between 2008 and 2017, belief in God fell among people of almost every age, not only through younger people arriving. The share also fell when the survey was done online without an interviewer, so a change in interview method does not explain it. Membership and church-going followed the generational pattern more closely.
+**Belief is now also fading within generations.** Between 2008 and 2017, belief in God fell among people of almost every age, not only through younger people arriving. The share also fell when the survey was done online without an interviewer, so a change in interview method does not explain it. Church-going also fell within generations, from an already low level. Membership is the dimension that most closely follows the generational pattern.
 
 **Two possible futures give the range.**
 - *Generations only:* the slow replacement continues and nothing else changes. Belief ends up at about 36%, belonging at 29% and monthly practice at 12%.
